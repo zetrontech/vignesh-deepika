@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, FlowerLotus, CheckCircle } from '@phosphor-icons/react'
 import Reveal from './Reveal'
-import { couple } from '../data'
+import { couple, rsvpWhatsApp } from '../data'
 
 const DONE_KEY = 'vd-rsvp-done'
 
@@ -28,29 +28,39 @@ export default function RsvpSection() {
     }
   })
 
-  const submit = async (e) => {
+  const whatsAppLink = (n, a, m) => {
+    const lines = [
+      `Hi ${couple.groom} & ${couple.bride}!`,
+      `RSVP for your wedding on 28 January 2027`,
+      ``,
+      `Name: ${n.trim()}`,
+      `Attending: ${a === 'yes' ? "Yes, I'll attend" : "No, I can't attend"}`,
+    ]
+    if (m.trim()) lines.push(`Wishes: ${m.trim()}`)
+    return `https://wa.me/${rsvpWhatsApp}?text=${encodeURIComponent(lines.join('\n'))}`
+  }
+  const [waLink, setWaLink] = useState('')
+
+  const submit = (e) => {
     e.preventDefault()
     setError('')
     if (name.trim().length < 2) return setError('Please enter your name.')
     if (!attending) return setError('Please let us know if you will be attending.')
-    setStatus('sending')
+    const link = whatsAppLink(name, attending, message)
+    // Backup copy for the /admin list; keepalive lets it finish while WhatsApp opens.
+    fetch('/api/rsvp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, attending, message, website }),
+      keepalive: true,
+    }).catch(() => {})
     try {
-      const r = await fetch('/api/rsvp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, attending, message, website }),
-      })
-      const data = await r.json().catch(() => ({}))
-      if (!r.ok) throw new Error(data.error || 'Something went wrong. Please try again.')
-      try {
-        localStorage.setItem(DONE_KEY, attending)
-      } catch {}
-      setSentAnswer(attending)
-      setStatus('done')
-    } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
-      setStatus('idle')
-    }
+      localStorage.setItem(DONE_KEY, attending)
+    } catch {}
+    setSentAnswer(attending)
+    setWaLink(link)
+    setStatus('done')
+    window.location.href = link
   }
 
   const again = () => {
@@ -90,6 +100,11 @@ export default function RsvpSection() {
                   ? `${couple.groom} & ${couple.bride} can't wait to celebrate with you.`
                   : `Your blessings mean the world to ${couple.groom} & ${couple.bride}.`}
               </p>
+              {waLink && (
+                <a className="rsvp-wa-again" href={waLink} target="_blank" rel="noreferrer">
+                  WhatsApp didn&rsquo;t open? Tap here
+                </a>
+              )}
               <button type="button" className="rsvp-again" onClick={again}>
                 Send another response
               </button>
@@ -178,14 +193,14 @@ export default function RsvpSection() {
               )}
 
               <button type="submit" className="rsvp-submit" disabled={status === 'sending'}>
-                <span>{status === 'sending' ? 'Sending…' : 'Submit RSVP'}</span>
+                <span>Send RSVP on WhatsApp</span>
                 <i className="rsvp-spark" aria-hidden="true">✿</i>
                 <ArrowUpRight size={16} />
               </button>
 
               <p className="rsvp-private">
                 <FlowerLotus size={15} />
-                Your response and message are private and will only be visible to the couple.
+                Your response opens in WhatsApp, ready to send to the couple. Just tap send.
               </p>
             </motion.form>
           )}

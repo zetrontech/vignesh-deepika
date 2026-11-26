@@ -13,6 +13,9 @@ export const families = [
   { role: 'Daughter of', person: 'R. Deepika', parents: 'N.S. Raja & R. Kala' },
 ]
 
+// RSVPs open WhatsApp to this number (country code + number, digits only).
+export const rsvpWhatsApp = '919500077381'
+
 export const venue = {
   name: 'Sri Lakshmi Govindaraj Mahal',
   city: 'Kanchipuram',
