@@ -14,7 +14,7 @@ export const families = [
 ]
 
 // RSVPs open WhatsApp to this number (country code + number, digits only).
-export const rsvpWhatsApp = '919500077381'
+export const rsvpWhatsApp = '919677076811'
 
 export const venue = {
   name: 'Sri Lakshmi Govindaraj Mahal',
@@ -35,8 +35,8 @@ export const media = {
 
 export const gallery = [
   { src: '/images/couple-portrait.jpg', alt: 'Vignesh and Deepika in traditional attire', caption: 'Hand in hand' },
-  { src: '/images/bride-portrait.jpg', alt: 'Deepika in a silk saree and temple jewellery', caption: 'Our bride' },
-  { src: '/images/selfie-red.jpg', alt: 'Vignesh and Deepika smiling together', caption: 'Little moments' },
+  { src: '/images/selfie-celebration.jpg', alt: 'Deepika and Vignesh smiling together in festive clothes', caption: 'Our celebration' },
+  { src: '/images/selfie-cafe.jpg', alt: 'Vignesh and Deepika in a cozy selfie', caption: 'Little moments' },
   { src: '/images/selfie-mono.jpg', alt: 'Black and white selfie of Vignesh and Deepika', caption: 'Always us' },
 ]
 
