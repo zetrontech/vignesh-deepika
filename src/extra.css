@@ -1,4 +1,4 @@
-/* Additions for Vignesh & Deepika: music toggle, families, gallery, RSVP, admin. */
+/* Additions for Vignesh & Deepika: music toggle, families, gallery, RSVP. */
 
 /* ---------- music toggle ---------- */
 .music-toggle {
@@ -362,13 +362,6 @@ textarea.rsvp-input {
 .rsvp-msg .rsvp-label {
   margin-top: 22px;
 }
-.rsvp-hp {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
 .rsvp-error {
   margin: 16px 0 0;
   font-size: 13px;
@@ -466,15 +459,6 @@ textarea.rsvp-input {
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.rsvp-admin-link {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 8px;
-  font-size: 11px;
-  color: #6b4a33;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 @media (min-width: 640px) {
   .rsvp-card {
     padding: 36px 34px 26px;
@@ -482,178 +466,6 @@ textarea.rsvp-input {
   .rsvp h2 {
     font-size: 50px;
   }
-}
-
-/* ---------- admin ---------- */
-.admin {
-  min-height: 100dvh;
-  padding: 28px 16px 60px;
-  background: linear-gradient(#fff2d6, #f3dcae);
-  color: var(--ink);
-}
-.admin h1 {
-  margin: 2px 0 0;
-  font: 38px/1.05 Italiana, Georgia, serif;
-}
-.admin h1 i {
-  font: 30px Parisienne, cursive;
-  color: var(--gold);
-}
-.admin .script {
-  margin: 0;
-  font-size: 24px;
-}
-.admin-login {
-  display: grid;
-  place-items: center;
-}
-.admin-card {
-  width: min(100%, 400px);
-  padding: 34px 24px 20px;
-  text-align: center;
-  background: #fffaf0;
-  border: 1px solid rgba(185, 120, 22, 0.3);
-  border-radius: 22px;
-  box-shadow: 0 22px 50px rgba(91, 52, 20, 0.14);
-}
-.admin-card > svg {
-  color: var(--gold);
-}
-.admin-sub {
-  margin: 12px 0 20px;
-  font-size: 13px;
-  color: #6b4a33;
-}
-.admin-card .rsvp-submit {
-  justify-content: center;
-  margin-top: 16px;
-}
-.admin-top {
-  max-width: 760px;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: flex-end;
-  justify-content: space-between;
-}
-.admin-actions {
-  display: flex;
-  gap: 8px;
-}
-.admin-actions button,
-.admin-item-foot button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 12px;
-  font-size: 12px;
-  color: var(--ink);
-  background: #fffaf0;
-  border: 1px solid rgba(185, 120, 22, 0.4);
-  border-radius: 999px;
-  cursor: pointer;
-}
-.admin-stats {
-  max-width: 760px;
-  margin: 24px auto 18px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-.admin-stat {
-  display: grid;
-  gap: 2px;
-  padding: 14px 8px;
-  text-align: center;
-  color: var(--ink);
-  background: #fffaf0;
-  border: 1px solid rgba(185, 120, 22, 0.3);
-  border-radius: 14px;
-  cursor: pointer;
-}
-.admin-stat b {
-  font: 34px/1 Italiana, Georgia, serif;
-}
-.admin-stat span {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #8a6a4f;
-}
-.admin-stat.is-on {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(185, 120, 22, 0.25);
-}
-.admin-list {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-}
-.admin-item {
-  padding: 16px 16px 10px;
-  background: #fffaf0;
-  border: 1px solid rgba(185, 120, 22, 0.25);
-  border-radius: 14px;
-}
-.admin-item-top {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: space-between;
-}
-.admin-item-top b {
-  font-size: 17px;
-  overflow-wrap: anywhere;
-}
-.pill {
-  flex: none;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.pill.yes {
-  color: #3f4a1d;
-  background: rgba(77, 85, 30, 0.14);
-}
-.pill.no {
-  color: #8a3048;
-  background: rgba(200, 93, 120, 0.14);
-}
-.admin-msg {
-  margin: 10px 0 0;
-  white-space: pre-wrap;
-  line-height: 1.55;
-  color: #5b3d28;
-  overflow-wrap: anywhere;
-}
-.admin-item-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 8px;
-}
-.admin-item-foot time {
-  font-size: 11px;
-  color: #9b7a5c;
-}
-.admin-item-foot button {
-  padding: 6px 9px;
-  border-color: transparent;
-  background: none;
-  color: #a46a5a;
-}
-.admin-empty {
-  display: grid;
-  place-items: center;
-  gap: 8px;
-  padding: 40px 0;
-  color: #8a6a4f;
 }
 
 /* ---------- layout tweaks for these longer names ---------- */

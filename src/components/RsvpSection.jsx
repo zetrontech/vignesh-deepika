@@ -6,12 +6,11 @@ import { couple, rsvpWhatsApp } from '../data'
 
 const DONE_KEY = 'vd-rsvp-done'
 
-// "Guest Wishes and Message" — RSVP form; responses are private to the couple (see /admin).
+// "Guest Wishes and Message" — RSVP form that opens WhatsApp to the couple with the answer prefilled.
 export default function RsvpSection() {
   const [name, setName] = useState('')
   const [attending, setAttending] = useState('')
   const [message, setMessage] = useState('')
-  const [website, setWebsite] = useState('') // honeypot
   const [status, setStatus] = useState(() => {
     try {
       return localStorage.getItem(DONE_KEY) ? 'done' : 'idle'
@@ -47,13 +46,6 @@ export default function RsvpSection() {
     if (name.trim().length < 2) return setError('Please enter your name.')
     if (!attending) return setError('Please let us know if you will be attending.')
     const link = whatsAppLink(name, attending, message)
-    // Backup copy for the /admin list; keepalive lets it finish while WhatsApp opens.
-    fetch('/api/rsvp', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, attending, message, website }),
-      keepalive: true,
-    }).catch(() => {})
     try {
       localStorage.setItem(DONE_KEY, attending)
     } catch {}
@@ -135,13 +127,6 @@ export default function RsvpSection() {
                 }}
               />
 
-              <div className="rsvp-hp" aria-hidden="true">
-                <label>
-                  Website
-                  <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
-                </label>
-              </div>
-
               <fieldset className="rsvp-choice">
                 <legend className="rsvp-label">
                   Will you be attending? <em>*</em>
@@ -207,9 +192,6 @@ export default function RsvpSection() {
         </AnimatePresence>
       </Reveal>
 
-      <a className="rsvp-admin-link" href="/admin">
-        Family access · Admin
-      </a>
     </section>
   )
 }

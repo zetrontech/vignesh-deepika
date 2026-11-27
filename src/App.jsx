@@ -12,17 +12,10 @@ import ScratchSection from './components/ScratchSection'
 import Credit from './components/Credit'
 import Gallery from './components/Gallery'
 import RsvpSection from './components/RsvpSection'
-import AdminPage from './components/AdminPage'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const isAdmin = typeof location !== 'undefined' && /^\/admin\/?$/.test(location.pathname)
-
 export default function App() {
-  return isAdmin ? <AdminPage /> : <Invitation />
-}
-
-function Invitation() {
   const [introDone, setIntroDone] = useState(false)
   const [musicOn, setMusicOn] = useState(false)
   const [musicStarted, setMusicStarted] = useState(false)
