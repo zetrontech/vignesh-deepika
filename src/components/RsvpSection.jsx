@@ -27,16 +27,30 @@ export default function RsvpSection() {
     }
   })
 
+  // WhatsApp formatting: *bold*, _italic_. Separate warm wording for Yes and No.
   const whatsAppLink = (n, a, m) => {
-    const lines = [
-      `Hi ${couple.groom} & ${couple.bride}!`,
-      `RSVP for your wedding on 28 January 2027`,
+    const name = n.trim()
+    const wish = m.trim()
+    const head = [`💌 *RSVP · ${couple.groom} & ${couple.bride}'s Wedding* 💍`, ``, `Hello ${couple.groom} & ${couple.bride}! 🌸`, ``]
+    const yes = [
+      `This is *${name}*, and I'm so happy to say…`,
+      `✅ *Yes, I'll be there to celebrate with you!* 🎉`,
       ``,
-      `Name: ${n.trim()}`,
-      `Attending: ${a === 'yes' ? "Yes, I'll attend" : "No, I can't attend"}`,
+      `🥂 *Reception* · Wed, 27 Jan 2027 · 6:30 PM`,
+      `💍 *Wedding* · Thu, 28 Jan 2027 · 7:30 – 9:00 AM`,
+      `📍 Sri Lakshmi Govindaraj Mahal, Kanchipuram`,
     ]
-    if (m.trim()) lines.push(`Wishes: ${m.trim()}`)
-    return `https://wa.me/${rsvpWhatsApp}?text=${encodeURIComponent(lines.join('\n'))}`
+    const no = [
+      `This is *${name}*.`,
+      `🙏 *I'm so sorry, I won't be able to attend*, but my heart will be right there with you both on your special day 💛`,
+    ]
+    const wishes = wish ? [``, `💐 *My wishes for you:*`, `_${wish.replace(/\n+/g, ' ')}_`] : []
+    const close =
+      a === 'yes'
+        ? [``, `Can't wait to see you two begin this beautiful journey together! ✨`, `With love & blessings 🙏❤️`]
+        : [``, `Wishing you a lifetime of love, laughter and happiness together ✨`, `With love & blessings 🙏❤️`]
+    const text = [...head, ...(a === 'yes' ? yes : no), ...wishes, ...close].join('\n')
+    return `https://wa.me/${rsvpWhatsApp}?text=${encodeURIComponent(text)}`
   }
   const [waLink, setWaLink] = useState('')
 
