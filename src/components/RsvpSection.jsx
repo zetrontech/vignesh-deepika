@@ -27,30 +27,30 @@ export default function RsvpSection() {
     }
   })
 
-  // WhatsApp formatting: *bold*, _italic_. Separate warm wording for Yes and No.
+  // WhatsApp formatting: *bold*, _italic_. Plain text only (no emojis or special symbols).
   const whatsAppLink = (n, a, m) => {
     const name = n.trim()
     const wish = m.trim()
-    const head = [`💌 *RSVP · ${couple.groom} & ${couple.bride}'s Wedding* 💍`, ``, `Hello ${couple.groom} & ${couple.bride}! 🌸`, ``]
+    const head = [`*RSVP - ${couple.groom} & ${couple.bride}'s Wedding*`, ``, `Hello ${couple.groom} & ${couple.bride},`, ``]
     const yes = [
-      `This is *${name}*, and I'm so happy to say…`,
-      `✅ *Yes, I'll be there to celebrate with you!* 🎉`,
+      `This is *${name}*, and I'm so happy to say:`,
+      `*Yes, I'll be there to celebrate with you!*`,
       ``,
-      `🥂 *Reception* · Wed, 27 Jan 2027 · 6:30 PM`,
-      `💍 *Wedding* · Thu, 28 Jan 2027 · 7:30 – 9:00 AM`,
-      `📍 Sri Lakshmi Govindaraj Mahal, Kanchipuram`,
+      `*Reception:* Wednesday, 27 January 2027, 6:30 PM`,
+      `*Wedding:* Thursday, 28 January 2027, 7:30 AM - 9:00 AM`,
+      `*Venue:* Sri Lakshmi Govindaraj Mahal, Kanchipuram`,
     ]
     const no = [
       `This is *${name}*.`,
-      `🙏 *I'm so sorry, I won't be able to attend*, but my heart will be right there with you both on your special day 💛`,
+      `*I'm so sorry, I won't be able to attend*, but my heart will be with you both on your special day.`,
     ]
-    const wishes = wish ? [``, `💐 *My wishes for you:*`, `_${wish.replace(/\n+/g, ' ')}_`] : []
+    const wishes = wish ? [``, `*My wishes for you:*`, `_${wish.replace(/\n+/g, ' ')}_`] : []
     const close =
       a === 'yes'
-        ? [``, `Can't wait to see you two begin this beautiful journey together! ✨`, `With love & blessings 🙏❤️`]
-        : [``, `Wishing you a lifetime of love, laughter and happiness together ✨`, `With love & blessings 🙏❤️`]
+        ? [``, `Can't wait to see you two begin this beautiful journey together!`, ``, `With love and blessings,`, name]
+        : [``, `Wishing you a lifetime of love, laughter and happiness together.`, ``, `With love and blessings,`, name]
     const text = [...head, ...(a === 'yes' ? yes : no), ...wishes, ...close].join('\n')
-    // Not wa.me: its redirect replaces every emoji with "�". api.whatsapp.com keeps them.
+    // Not wa.me: its redirect breaks special characters. api.whatsapp.com keeps the text as sent.
     return `https://api.whatsapp.com/send?phone=${rsvpWhatsApp}&text=${encodeURIComponent(text)}`
   }
   const [waLink, setWaLink] = useState('')
