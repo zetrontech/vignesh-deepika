@@ -50,7 +50,8 @@ export default function RsvpSection() {
         ? [``, `Can't wait to see you two begin this beautiful journey together! ✨`, `With love & blessings 🙏❤️`]
         : [``, `Wishing you a lifetime of love, laughter and happiness together ✨`, `With love & blessings 🙏❤️`]
     const text = [...head, ...(a === 'yes' ? yes : no), ...wishes, ...close].join('\n')
-    return `https://wa.me/${rsvpWhatsApp}?text=${encodeURIComponent(text)}`
+    // Not wa.me: its redirect replaces every emoji with "�". api.whatsapp.com keeps them.
+    return `https://api.whatsapp.com/send?phone=${rsvpWhatsApp}&text=${encodeURIComponent(text)}`
   }
   const [waLink, setWaLink] = useState('')
 
