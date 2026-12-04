@@ -9,7 +9,7 @@ export const couple = {
 }
 
 export const families = [
-  { role: 'Son of', person: 'Vignesh Jayaraman', parents: 'D. Jayaraman & J. Thanagam' },
+  { role: 'Son of', person: 'Vignesh Jayaraman', parents: 'D. Jayaraman & J. Thangam' },
   { role: 'Daughter of', person: 'R. Deepika', parents: 'N.S. Raja & R. Kala' },
 ]
 
